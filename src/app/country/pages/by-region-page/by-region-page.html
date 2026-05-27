@@ -1,3 +1,14 @@
 
-<country-list 
-[countries] = "[]"/>
+<button class="btn btn-warning mr-2" (click)="query.set(regions[0])">{{regions[0]}}</button>
+<button class="btn btn-primary mr-2" (click)="query.set(regions[1])">{{regions[1]}}</button>
+<button class="btn btn-secondary mr-2" (click)="query.set(regions[2])">{{regions[2]}}</button>
+<button class="btn btn-accent mr-2" (click)="query.set(regions[3])">{{regions[3]}}</button>
+<button class="btn btn-info mr-2" (click)="query.set(regions[4])">{{regions[4]}}</button>
+<button class="btn btn-success mr-2" (click)="query.set(regions[5])">{{regions[5]}}</button>
+
+
+<country-list [countries]="countryResource.value() ?? []"
+[errorMessage]="countryResource.error()"
+[isEmpty]="countryResource.value()?.length == 0"
+[isLoading]="countryResource.isLoading()"/>
+
